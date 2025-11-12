@@ -1,0 +1,193 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if form.instance.pk %}Editar Lugar{% else %}Agregar Lugar{% endif %} - Sistema de Gestión de Flota{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1>
+                <i class="fas fa-map-marker-alt me-2"></i>
+                {% if form.instance.pk %}Editar Lugar{% else %}Agregar Nuevo Lugar{% endif %}
+            </h1>
+            <a href="{% url 'lugar_list' %}" class="btn btn-secondary">
+                <i class="fas fa-arrow-left me-2"></i>
+                Volver a la lista
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Información del Lugar
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.nombre.id_for_label }}" class="form-label">
+                                <strong>Nombre del Lugar *</strong>
+                            </label>
+                            {{ form.nombre }}
+                            {% if form.nombre.errors %}
+                                <div class="text-danger small">
+                                    {{ form.nombre.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.ciudad.id_for_label }}" class="form-label">
+                                <strong>Ciudad *</strong>
+                            </label>
+                            {{ form.ciudad }}
+                            {% if form.ciudad.errors %}
+                                <div class="text-danger small">
+                                    {{ form.ciudad.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.provincia.id_for_label }}" class="form-label">
+                                <strong>Provincia</strong>
+                            </label>
+                            {{ form.provincia }}
+                            {% if form.provincia.errors %}
+                                <div class="text-danger small">
+                                    {{ form.provincia.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.pais.id_for_label }}" class="form-label">
+                                <strong>País *</strong>
+                            </label>
+                            {{ form.pais }}
+                            {% if form.pais.errors %}
+                                <div class="text-danger small">
+                                    {{ form.pais.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-12 mb-3">
+                            <h6 class="text-muted">
+                                <i class="fas fa-map me-2"></i>
+                                Coordenadas GPS (Opcional)
+                            </h6>
+                            <small class="text-muted">Estas coordenadas ayudan a ubicar el lugar exacto en el mapa</small>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.latitud.id_for_label }}" class="form-label">
+                                <strong>Latitud</strong>
+                            </label>
+                            {{ form.latitud }}
+                            {% if form.latitud.errors %}
+                                <div class="text-danger small">
+                                    {{ form.latitud.errors }}
+                                </div>
+                            {% endif %}
+                            <small class="text-muted">Ejemplo: -2.183333</small>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.longitud.id_for_label }}" class="form-label">
+                                <strong>Longitud</strong>
+                            </label>
+                            {{ form.longitud }}
+                            {% if form.longitud.errors %}
+                                <div class="text-danger small">
+                                    {{ form.longitud.errors }}
+                                </div>
+                            {% endif %}
+                            <small class="text-muted">Ejemplo: -79.883333</small>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex justify-content-end gap-2">
+                        <a href="{% url 'lugar_list' %}" class="btn btn-secondary">
+                            <i class="fas fa-times me-2"></i>
+                            Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-2"></i>
+                            {% if form.instance.pk %}Actualizar Lugar{% else %}Crear Lugar{% endif %}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-lightbulb me-2"></i>
+                    Información Importante
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <h6><i class="fas fa-info-circle me-2"></i>Campos Obligatorios</h6>
+                    <p class="mb-0 small">Los campos marcados con (*) son obligatorios y deben ser completados.</p>
+                </div>
+                
+                <div class="alert alert-success">
+                    <h6><i class="fas fa-map me-2"></i>Coordenadas GPS</h6>
+                    <p class="mb-0 small">Las coordenadas son opcionales pero recomendadas para una mejor ubicación en mapas y cálculo de rutas.</p>
+                </div>
+                
+                <div class="alert alert-warning">
+                    <h6><i class="fas fa-exclamation-triangle me-2"></i>Formato de Coordenadas</h6>
+                    <ul class="mb-0 small">
+                        <li>Latitud: -90 a 90</li>
+                        <li>Longitud: -180 a 180</li>
+                        <li>Usar punto decimal</li>
+                        <li>Ejemplo Ecuador: -1.831239, -78.183406</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-question-circle me-2"></i>
+                    ¿Cómo obtener coordenadas?
+                </h5>
+            </div>
+            <div class="card-body">
+                <p class="small">Para obtener las coordenadas de un lugar:</p>
+                <ol class="small">
+                    <li>Abrir Google Maps</li>
+                    <li>Buscar el lugar</li>
+                    <li>Clic derecho en el punto exacto</li>
+                    <li>Copiar las coordenadas que aparecen</li>
+                </ol>
+                <a href="https://maps.google.com" target="_blank" class="btn btn-sm btn-outline-primary">
+                    <i class="fas fa-external-link-alt me-2"></i>
+                    Abrir Google Maps
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
