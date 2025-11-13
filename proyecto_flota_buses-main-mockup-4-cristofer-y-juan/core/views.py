@@ -28,12 +28,38 @@ class LugarForm(ModelForm):
         model = Lugar
         fields = ['nombre', 'ciudad', 'provincia', 'pais', 'latitud', 'longitud']
         widgets = {
-            'nombre': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Nombre del lugar'}),
-            'ciudad': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Ciudad'}),
-            'provincia': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Provincia (opcional)'}),
-            'pais': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'País'}),
-            'latitud': forms.NumberInput(attrs={'class': 'form-control', 'step': '0.000001', 'placeholder': 'Latitud (opcional)'}),
-            'longitud': forms.NumberInput(attrs={'class': 'form-control', 'step': '0.000001', 'placeholder': 'Longitud (opcional)'}),
+            'nombre': forms.TextInput(attrs={
+                'class': 'form-control', 
+                'placeholder': 'Nombre del lugar',
+                'id': 'id_nombre'
+            }),
+            'ciudad': forms.TextInput(attrs={
+                'class': 'form-control', 
+                'placeholder': 'Ciudad',
+                'id': 'id_ciudad'
+            }),
+            'provincia': forms.TextInput(attrs={
+                'class': 'form-control', 
+                'placeholder': 'Provincia (opcional)',
+                'id': 'id_provincia'
+            }),
+            'pais': forms.TextInput(attrs={
+                'class': 'form-control', 
+                'placeholder': 'País',
+                'id': 'id_pais'
+            }),
+            'latitud': forms.NumberInput(attrs={
+                'class': 'form-control', 
+                'step': '0.000001', 
+                'placeholder': 'Latitud (opcional)',
+                'id': 'id_latitud'
+            }),
+            'longitud': forms.NumberInput(attrs={
+                'class': 'form-control', 
+                'step': '0.000001', 
+                'placeholder': 'Longitud (opcional)',
+                'id': 'id_longitud'
+            }),
         }
 
 
